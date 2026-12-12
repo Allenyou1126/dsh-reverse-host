@@ -104,7 +104,6 @@ async function runSession(
           type !== 'open' ||
           !Number.isSafeInteger(killGraceMs) ||
           killGraceMs < 1 ||
-          killGraceMs > 60_000 ||
           channels.has(request) ||
           channels.size >= 16
         )
@@ -112,7 +111,8 @@ async function runSession(
         const abort = new AbortController()
         channels.set(request, abort)
         const signal = AbortSignal.any([outer, lifetime.signal, abort.signal])
-        const job = open(request, killGraceMs, signal)
+        // Node timeouts above signed int32 otherwise collapse to 1 ms.
+        const job = open(request, Math.min(killGraceMs, 2_147_483_647), signal)
           .catch((e) => {
             if (e instanceof Fatal) {
               fatal = e

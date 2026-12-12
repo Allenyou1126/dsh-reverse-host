@@ -41,7 +41,11 @@ test(
       { stdio: 'ignore' },
     )
     const ctx = new Context()
-    await ctx.plugin(ExecHostRegistry)
+    // A site can legitimately configure a grace period longer than one minute.
+    await ctx.plugin(ExecHostRegistry, {
+      killGraceMs: 61_000, cancelGraceMs: 70_000, connectTimeoutMs: 10_000,
+      maxFrameBytes: 1 << 20, maxMessageBytes: 64 << 20, maxPending: 64,
+    })
     const registry = ctx.execHosts
     const hub = new ReverseHub(registry, join(dir, 'server'))
     const server = createServer({ key: readFileSync(key), cert: readFileSync(cert) })

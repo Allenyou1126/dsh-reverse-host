@@ -77,8 +77,11 @@ The release workflow:
 3. waits for the `npm-release` **required reviewer** approval, then stages both packages with
    `--access public` (token from the environment secret, or OIDC/provenance when it is absent).
 
-Packing is **deterministic**: npm normalizes tarball metadata, so running the workflow again produces
-byte-identical tarballs and identical `sha256` values. That is what makes retries safe.
+Use the checksums from the Actions build, not a local checkout. npm normalizes timestamps but
+file modes can differ across machines. Prefer retrying the publish job with the original artifacts.
+If OIDC cannot list pending stages after a partial failure, compare the staged package with the
+original artifact on npm, approve the matching package with 2FA, then rerun the failed job. It
+will skip the identical public version. Never approve a stage with a mismatched checksum.
 
 ## Owner approval (2FA, manual)
 
