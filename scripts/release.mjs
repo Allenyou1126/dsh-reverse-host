@@ -12,8 +12,8 @@ import { pathToFileURL } from 'node:url'
 
 export const REPOSITORY_URL = 'git+https://github.com/Allenyou1126/dsh-reverse-host.git'
 export const EXPECTED = [
-  { name: '@allenyou1126/dsh-reverse-agent', directory: 'packages/agent' },
-  { name: '@allenyou1126/dsh-reverse-host', directory: 'packages/provider' },
+  { name: '@allenyou/dsh-reverse-agent', directory: 'packages/agent' },
+  { name: '@allenyou/dsh-reverse-host', directory: 'packages/provider' },
 ]
 const TOOLCHAIN = { node: '24.22.3', pnpm: '12.22.0', npm: '12.2.3' }
 const SEMVER = /^(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)(?:-((?:0|[1-9]\d*|\d*[a-zA-Z-][0-9a-zA-Z-]*)(?:\.(?:0|[1-9]\d*|\d*[a-zA-Z-][0-9a-zA-Z-]*))*))?$/

@@ -1,4 +1,4 @@
-# @allenyou1126/dsh-reverse-agent
+# @allenyou/dsh-reverse-agent
 
 Foreground connector that lets a DeepSeek Harness instance on another machine use this host as an authenticated
 reverse execution host. The agent dials out to a pinned WSS endpoint, authenticates both directions with Ed25519,
@@ -17,7 +17,7 @@ The agent validates both the Node.js version and the first-line banner of `vendo
 ## Usage
 
 ```sh
-npx @allenyou1126/dsh-reverse-agent --config ~/.config/dsh-reverse-agent/config.yaml
+npx @allenyou/dsh-reverse-agent --config ~/.config/dsh-reverse-agent/config.yaml
 ```
 
 With no `--config`, the agent reads `$XDG_CONFIG_HOME/dsh-reverse-agent/config.yaml` (falling back to

@@ -4,17 +4,17 @@
 
 | 组件 | 用途 |
 | --- | --- |
-| [@allenyou1126/dsh-reverse-host](packages/provider/) | DSH 插件：WSS 接入、设备授权和执行主机注册 |
-| [@allenyou1126/dsh-reverse-agent](packages/agent/) | Node.js CLI：验证服务端，按需运行包内的官方 Daemon |
+| [@allenyou/dsh-reverse-host](packages/provider/) | DSH 插件：WSS 接入、设备授权和执行主机注册 |
+| [@allenyou/dsh-reverse-agent](packages/agent/) | Node.js CLI：验证服务端，按需运行包内的官方 Daemon |
 
 **仅连接自己有权管理的设备。** 启动 Agent 意味着你允许已固定身份的 DSH 以当前账户执行操作。`cwd` 不是安全边界。请使用单独的低权限账户；若不信任服务端或 TLS 终止代理，请勿连接。
 
 ## 1. 准备 DSH Web
 
-首版面向 DSH `0.3.0-rc.1`。先确认 profile 已启用官方执行主机功能（新建会话时有主机选择入口）。服务端插件通过 **插件 → 添加插件** 安装 `@allenyou1126/dsh-reverse-host`。也可以用命令行，以下 `web` 换成实际 profile：
+首版面向 DSH `0.3.0-rc.1`。先确认 profile 已启用官方执行主机功能（新建会话时有主机选择入口）。服务端插件通过 **插件 → 添加插件** 安装 `@allenyou/dsh-reverse-host`。也可以用命令行，以下 `web` 换成实际 profile：
 
 ```sh
-dsh plugin --profile web add @allenyou1126/dsh-reverse-host
+dsh plugin --profile web add @allenyou/dsh-reverse-host
 ```
 
 如果新 profile 报 `waiting for service: execHosts`，用仓库中的 [启动补丁](examples/exec-host.patch.yml) 启用官方注册表、工具路由和主机选择器（不启用 SSH 发现）。已启用官方 Execution Host bundle 时不要重复插入这些组件。
@@ -42,7 +42,7 @@ cwd: /home/me/project
 只需 `server` 和 `trustedFingerprints`。Node 版本须满足 `^24.22.3 || >=26.13.1`；建议安装 `rg`。运行：
 
 ```sh
-npm install -g @allenyou1126/dsh-reverse-agent
+npm install -g @allenyou/dsh-reverse-agent
 dsh-reverse-agent
 # 或临时指定配置与工作目录
 dsh-reverse-agent -c /etc/dsh-agent.yaml --cwd "$PWD"

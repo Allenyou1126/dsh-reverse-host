@@ -13,8 +13,8 @@ const SMOKE = join(ROOT, 'scripts', 'smoke.mjs')
 const CI = join(ROOT, '.github', 'workflows', 'ci.yml')
 const RELEASE_WORKFLOW = join(ROOT, '.github', 'workflows', 'release.yml')
 const DOC = join(ROOT, 'docs', 'releasing.md')
-const AGENT = '@allenyou1126/dsh-reverse-agent'
-const PROVIDER = '@allenyou1126/dsh-reverse-host'
+const AGENT = '@allenyou/dsh-reverse-agent'
+const PROVIDER = '@allenyou/dsh-reverse-host'
 const REPO_URL = 'git+https://github.com/Allenyou1126/dsh-reverse-host.git'
 const dirs: string[] = []
 
@@ -72,14 +72,14 @@ function fixture(options: { omit?: string[], extra?: Record<string, string>, age
     'packages/agent/DISCLOSURE': 'Dual-use software. Use only on systems you own or are authorized to test.\n',
     'packages/agent/LICENSE': 'MIT License\n\nCopyright (c) 2026 Allenyou1126\n',
     'packages/provider/package.json': `${JSON.stringify(manifest(PROVIDER, 'packages/provider', options.provider), null, 2)}\n`,
-    'packages/provider/dist/index.js': options.index ?? "export const name = '@allenyou1126/dsh-reverse-host'\nexport default { name }\n",
+    'packages/provider/dist/index.js': options.index ?? "export const name = '@allenyou/dsh-reverse-host'\nexport default { name }\n",
     'packages/provider/dist/client.js': options.client ?? "export const platform = 'web'\n",
-    'packages/provider/cordis.patch.yml': "- insert:\n    - id: dsh-reverse-host\n      name: '@allenyou1126/dsh-reverse-host'\n",
+    'packages/provider/cordis.patch.yml': "- insert:\n    - id: dsh-reverse-host\n      name: '@allenyou/dsh-reverse-host'\n",
     'packages/provider/icon.svg': '<svg xmlns="http://www.w3.org/2000/svg"></svg>\n',
     'packages/provider/locale/en.json': '{"title":"Reverse Host"}\n',
     'packages/provider/DISCLOSURE': 'Dual-use software. Use only on systems you own or are authorized to test.\n',
     'packages/provider/LICENSE': 'MIT License\n\nCopyright (c) 2026 Allenyou1126\n',
-    'packages/protocol/package.json': `${JSON.stringify({ name: '@allenyou1126/dsh-reverse-protocol', version: '0.1.0', private: true }, null, 2)}\n`,
+    'packages/protocol/package.json': `${JSON.stringify({ name: '@allenyou/dsh-reverse-protocol', version: '0.1.0', private: true }, null, 2)}\n`,
     ...options.extra,
   }
   for (const rel of options.omit ?? []) delete files[rel]

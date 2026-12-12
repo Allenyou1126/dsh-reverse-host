@@ -49,7 +49,7 @@ export function checkRuntime(options: RuntimeCheckOptions = {}): void {
     source = readFileSync(daemonPath, 'utf8')
   } catch (error) {
     if ((error as NodeJS.ErrnoException).code === 'ENOENT') {
-      throw new Error(`bundled daemon is missing at ${daemonPath}; reinstall @allenyou1126/dsh-reverse-agent`)
+      throw new Error(`bundled daemon is missing at ${daemonPath}; reinstall @allenyou/dsh-reverse-agent`)
     }
     throw new Error(`cannot read bundled daemon at ${daemonPath}: ${(error as Error).message}`)
   }

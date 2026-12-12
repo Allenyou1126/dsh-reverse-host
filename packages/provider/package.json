@@ -1,5 +1,5 @@
 {
-  "name": "@allenyou1126/dsh-reverse-host",
+  "name": "@allenyou/dsh-reverse-host",
   "version": "0.1.0",
   "type": "module",
   "description": "Authenticated reverse execution hosts for DeepSeek Harness Web",

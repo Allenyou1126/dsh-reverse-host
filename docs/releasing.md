@@ -1,4 +1,4 @@
-# Releasing `@allenyou1126/dsh-reverse-agent` and `@allenyou1126/dsh-reverse-host`
+# Releasing `@allenyou/dsh-reverse-agent` and `@allenyou/dsh-reverse-host`
 
 Both packages ship one version, from one tag, after the release workflow stages them on npm.
 Publishing is **staged**, never direct: the workflow uploads exact tarballs to npm staging, and the
@@ -39,7 +39,7 @@ tarball is checked for bare imports.
 
 ## Owner setup (one time)
 
-1. **npm account 2FA** is enabled for the `Allenyou1126` account. Staged approvals always require a
+1. **npm account 2FA** is enabled for the maintainer of the `@allenyou` scope. Staged approvals always require a
    fresh 2FA code; the workflow cannot approve its own staging.
 2. Create the GitHub **environment** `npm-release` in the repository settings:
    - **Required reviewer:** the owner (you), so the publish job pauses for manual approval.
@@ -47,7 +47,7 @@ tarball is checked for bare imports.
    - The environment is the restricted npm publishing boundary. Nothing else in the repository
      references npm publish credentials.
 3. **First release only — stage-only token.** Create a granular npm token with publish rights for
-   the two packages (or the `@allenyou1126` scope), limited to staging and with a short expiry, and
+   the two packages (or the `@allenyou` scope), limited to staging and with a short expiry, and
    store it as an **environment secret** named `NPM_STAGE_TOKEN` on `npm-release`. Never create a
    repository secret for it, never commit it, and never pass it on a command line: the workflow maps
    it to `NODE_AUTH_TOKEN` in the environment, and `scripts/release.mjs` writes only an
@@ -70,7 +70,7 @@ git push origin v0.1.0
 The release workflow:
 
 1. checks the tag is an ancestor of `origin/main` and that both publishable packages are exactly
-   `@allenyou1126/dsh-reverse-agent` and `@allenyou1126/dsh-reverse-host` at version `0.1.0`;
+   `@allenyou/dsh-reverse-agent` and `@allenyou/dsh-reverse-host` at version `0.1.0`;
 2. builds, checks, tests and smoke-tests, then packs `release-artifacts/*.tgz` plus
    `release-manifest.json` (package name, version, tarball, `sha256`, `shasum`, `sha512` integrity,
    file list) and uploads them as the `release-tarballs` artifact;
@@ -103,8 +103,8 @@ npm stage approve <stage-id> --otp <code>
 Or `npm stage reject <stage-id>` to discard a staged version without publishing it. After approval:
 
 ```bash
-npm view @allenyou1126/dsh-reverse-agent@0.1.0 version dist.integrity
-npm view @allenyou1126/dsh-reverse-host@0.1.0 version dist.integrity
+npm view @allenyou/dsh-reverse-agent@0.1.0 version dist.integrity
+npm view @allenyou/dsh-reverse-host@0.1.0 version dist.integrity
 ```
 
 and confirm the provenance/sigstore attestation linked on the package page. Never run plain
@@ -158,8 +158,8 @@ recognized as identical rather than as a mismatch.
 - [ ] Tag `vX.Y.Z` was merged to `main`; both `npm view` versions equal the tag.
 - [ ] Both tarballs' `sha256` in the release summary match the artifact and the approved shasum.
 - [ ] `npm stage list` shows no leftover staged versions for this tag.
-- [ ] Both packages install cleanly: `npm i @allenyou1126/dsh-reverse-agent@X.Y.Z` prints the
-      version from `--version`, and `@allenyou1126/dsh-reverse-host` imports in the harness.
+- [ ] Both packages install cleanly: `npm i @allenyou/dsh-reverse-agent@X.Y.Z` prints the
+      version from `--version`, and `@allenyou/dsh-reverse-host` imports in the harness.
 - [ ] Provenance/attestation is visible (OIDC releases) and points at this repository/workflow.
 - [ ] A **GitHub Release** is created for the tag, e.g.
       `gh release create vX.Y.Z --verify-tag --generate-notes`.

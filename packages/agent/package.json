@@ -1,5 +1,5 @@
 {
-  "name": "@allenyou1126/dsh-reverse-agent",
+  "name": "@allenyou/dsh-reverse-agent",
   "version": "0.1.0",
   "type": "module",
   "description": "Foreground reverse execution host connector for DeepSeek Harness",

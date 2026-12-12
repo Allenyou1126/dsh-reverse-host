@@ -1,4 +1,4 @@
-# @allenyou1126/dsh-reverse-host
+# @allenyou/dsh-reverse-host
 
 让无公网 IP 的设备通过出站 WSS 成为 DSH Web 执行主机。需要 DeepSeek Harness `0.3.0-rc.1` 的官方 `execHosts` 服务。若默认 profile 没有此服务，参阅[启用步骤及反代要求](https://github.com/Allenyou1126/dsh-reverse-host#1-准备-dsh-web)。
 
