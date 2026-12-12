@@ -1,0 +1,72 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+env:
+  NODE_VERSION: '24.22.3'
+  PNPM_VERSION: '12.22.0'
+  NPM_VERSION: '12.2.3'
+  CI: 'true'
+
+jobs:
+  verify:
+    name: build, check, test and smoke
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Set up pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          version: ${{ env.PNPM_VERSION }}
+          run_install: false
+
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: pnpm
+
+      - name: Install integration test tools (rg, openssl)
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends ripgrep openssl
+
+      - name: Pin npm
+        run: npm install --global "npm@$NPM_VERSION" --no-fund --no-audit
+
+      - name: Verify toolchain
+        run: node scripts/release.mjs toolchain
+
+      - name: Install (locked)
+        run: pnpm install --frozen-lockfile
+
+      - name: Build
+        run: pnpm build
+
+      - name: Check
+        run: pnpm check
+
+      - name: Test
+        run: pnpm test
+
+      - name: Pack the exact tarballs
+        run: node scripts/release.mjs pack --out release-artifacts
+
+      - name: Smoke (clean install of the exact packed tarballs)
+        run: pnpm smoke --artifacts release-artifacts

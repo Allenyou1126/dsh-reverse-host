@@ -1,0 +1,137 @@
+name: release
+
+on:
+  push:
+    tags:
+      - 'v*.*.*'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
+
+env:
+  NODE_VERSION: '24.22.3'
+  PNPM_VERSION: '12.22.0'
+  NPM_VERSION: '12.2.3'
+
+jobs:
+  # Verifies the tag is on main and the two package versions, then builds,
+  # tests, packs and smoke-tests the exact tarballs. Never publishes.
+  build:
+    name: verify tag and build release tarballs
+    if: github.ref_type == 'tag' && startsWith(github.ref, 'refs/tags/v')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Verify tag is merged to main
+        run: |
+          git fetch --no-tags origin main:refs/remotes/origin/main
+          node scripts/release.mjs tag --tag "$GITHUB_REF_NAME" --sha "$GITHUB_SHA" --main-ref origin/main
+
+      - name: Set up pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          version: ${{ env.PNPM_VERSION }}
+          run_install: false
+
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: pnpm
+
+      - name: Install integration test tools (rg, openssl)
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends ripgrep openssl
+
+      - name: Pin npm
+        run: npm install --global "npm@$NPM_VERSION" --no-fund --no-audit
+
+      - name: Verify toolchain
+        run: node scripts/release.mjs toolchain
+
+      - name: Install (locked)
+        run: pnpm install --frozen-lockfile
+
+      - name: Build
+        run: pnpm build
+
+      - name: Check
+        run: pnpm check
+
+      - name: Test
+        run: pnpm test
+
+      - name: Pack exact release tarballs
+        run: node scripts/release.mjs pack --tag "$GITHUB_REF_NAME" --out release-artifacts
+
+      - name: Smoke (clean install of the exact packed release tarballs)
+        run: pnpm smoke --artifacts release-artifacts
+
+      - name: Upload release tarballs and manifest
+        uses: actions/upload-artifact@v4
+        with:
+          name: release-tarballs
+          path: release-artifacts/
+          if-no-files-found: error
+          retention-days: 7
+
+  # Stages the already-built tarballs on npm. Runs only for tag refs, in the
+  # restricted npm-release environment (owner approval + tag deployment rule).
+  # No package code is executed here: no install, build, test, smoke or CLI run.
+  publish:
+    name: stage on npm (owner approves with 2FA)
+    needs: build
+    if: github.ref_type == 'tag' && startsWith(github.ref, 'refs/tags/v')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    environment:
+      name: npm-release
+    permissions:
+      contents: read
+      id-token: write
+    env:
+      NPM_CONFIG_IGNORE_SCRIPTS: 'true'
+      NPM_CONFIG_AUDIT: 'false'
+      NPM_CONFIG_FUND: 'false'
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Download verified release tarballs
+        uses: actions/download-artifact@v4
+        with:
+          name: release-tarballs
+          path: release-artifacts
+
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+
+      - name: Pin npm
+        run: npm install --global "npm@$NPM_VERSION" --no-fund --no-audit
+
+      - name: Verify publish toolchain
+        run: node scripts/release.mjs toolchain --check node,npm
+
+      - name: Stage packages for owner approval (no direct publish)
+        env:
+          # First release only: stage-only granular token stored as an environment
+          # secret. When it is absent the script uses OIDC trusted publishing.
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_STAGE_TOKEN }}
+        run: node scripts/release.mjs publish --manifest release-artifacts/release-manifest.json --tag "$GITHUB_REF_NAME" --registry https://registry.npmjs.org
