@@ -1,0 +1,12 @@
+node_modules/
+.artideck/
+.pnpm-store/
+dist/
+vendor/
+coverage/
+*.tgz
+*.pem
+.env*
+identity*
+*.key
+*.log
