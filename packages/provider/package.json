@@ -1,6 +1,6 @@
 {
   "name": "@allenyou/dsh-reverse-host",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "type": "module",
   "description": "Authenticated reverse execution hosts for DeepSeek Harness Web",
   "license": "MIT",

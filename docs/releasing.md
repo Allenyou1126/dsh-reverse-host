@@ -63,14 +63,14 @@ tarball is checked for bare imports.
 ```bash
 # from a clean main checkout whose CI is green
 git switch main && git pull
-git tag -a v0.1.0 -m "release v0.1.0"
-git push origin v0.1.0
+git tag -a v0.1.1 -m "release v0.1.1"
+git push origin v0.1.1
 ```
 
 The release workflow:
 
 1. checks the tag is an ancestor of `origin/main` and that both publishable packages are exactly
-   `@allenyou/dsh-reverse-agent` and `@allenyou/dsh-reverse-host` at version `0.1.0`;
+   `@allenyou/dsh-reverse-agent` and `@allenyou/dsh-reverse-host` at version `0.1.1`;
 2. builds, checks, tests and smoke-tests, then packs `release-artifacts/*.tgz` plus
    `release-manifest.json` (package name, version, tarball, `sha256`, `shasum`, `sha512` integrity,
    file list) and uploads them as the `release-tarballs` artifact;
@@ -103,8 +103,8 @@ npm stage approve <stage-id> --otp <code>
 Or `npm stage reject <stage-id>` to discard a staged version without publishing it. After approval:
 
 ```bash
-npm view @allenyou/dsh-reverse-agent@0.1.0 version dist.integrity
-npm view @allenyou/dsh-reverse-host@0.1.0 version dist.integrity
+npm view @allenyou/dsh-reverse-agent@0.1.1 version dist.integrity
+npm view @allenyou/dsh-reverse-host@0.1.1 version dist.integrity
 ```
 
 and confirm the provenance/sigstore attestation linked on the package page. Never run plain
