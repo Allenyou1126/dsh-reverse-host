@@ -3,10 +3,13 @@ node_modules/
 .pnpm-store/
 dist/
 vendor/
+packages/*/LICENSE
 coverage/
+release-artifacts/
 *.tgz
 *.pem
 .env*
-identity*
+identity
+identity.pub
 *.key
 *.log

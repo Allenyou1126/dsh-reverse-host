@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 0 36 36" fill="none">
+  <defs>
+    <linearGradient id="reverse-host" x1="9" y1="7" x2="27" y2="29" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#7AC2FF" />
+      <stop offset="1" stop-color="#4A65E8" />
+    </linearGradient>
+  </defs>
+  <rect x="5" y="8.5" width="16.5" height="19" rx="3.6" stroke="url(#reverse-host)" stroke-width="2.4" />
+  <circle cx="10.4" cy="14.3" r="1.6" fill="url(#reverse-host)" />
+  <circle cx="10.4" cy="21.7" r="1.6" fill="url(#reverse-host)" />
+  <path d="M31 18H24.2m0 0 3.6-3.6M24.2 18l3.6 3.6" stroke="url(#reverse-host)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+</svg>

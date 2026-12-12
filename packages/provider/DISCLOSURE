@@ -1,0 +1,5 @@
+This DSH Web plugin accepts authenticated connections from the companion
+agent for authorized remote development. The DSH owner must explicitly
+approve a device fingerprint before files or commands can be accessed.
+Use only with machines and accounts for which you have permission.
+The DSH server and all WSS termination points must be trusted.

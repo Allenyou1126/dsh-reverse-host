@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Reverse execution host",
+    "description": "Lists clients that connect back to this Host, shows the server fingerprint to check at the device, and lets the owner trust, ignore, block, revoke, or unblock each device. Trusted devices run DSH tools there under the Agent account."
+  }
+}

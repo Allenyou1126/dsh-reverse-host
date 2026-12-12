@@ -1,0 +1,5 @@
+This foreground CLI gives a pinned DeepSeek Harness instance remote access
+to files and execution as the account running the CLI. It is intended for
+interactive development on machines you own or administer with permission.
+It connects only on explicit invocation. It does not install a service.
+Verify the server fingerprint separately and run as a least-privilege user.
