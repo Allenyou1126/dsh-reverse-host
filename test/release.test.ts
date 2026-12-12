@@ -154,8 +154,8 @@ test('ci.yml: pinned toolchain, locked install, integration tools and the full g
   assert.ok(Number(job['timeout-minutes']) > 0)
   const checkout = steps(job).find((step) => String(step.uses).startsWith('actions/checkout@'))
   assert.equal(checkout.with['persist-credentials'], false)
-  assert.ok(uses(job).some((line) => line.startsWith('pnpm/action-setup@v4')))
-  assert.ok(uses(job).some((line) => line.startsWith('actions/setup-node@v4')))
+  assert.ok(uses(job).some((line) => line.startsWith('pnpm/action-setup@')))
+  assert.ok(uses(job).some((line) => line.startsWith('actions/setup-node@')))
   const run = runText(job)
   assert.match(run, /apt-get install[^\n]*ripgrep[^\n]*openssl|apt-get install[^\n]*openssl[^\n]*ripgrep/, 'ci must install ripgrep and openssl')
   assert.match(run, /npm install --global "npm@\$NPM_VERSION"/)
@@ -165,6 +165,19 @@ test('ci.yml: pinned toolchain, locked install, integration tools and the full g
   assert.ok(run.indexOf('pnpm build') < run.indexOf('pnpm check') && run.indexOf('pnpm check') < run.indexOf('pnpm test') && run.indexOf('pnpm test') < run.indexOf('release.mjs pack'))
   assert.ok(run.indexOf('release.mjs pack') < run.indexOf('pnpm smoke --artifacts release-artifacts'), 'ci must smoke the exact packed tarballs')
   assert.doesNotMatch(JSON.stringify(wf), /secrets\.|write-all|permissions:\s*write/)
+})
+
+test('CI and release pin shared actions to the same immutable revisions', () => {
+  const {build, publish} = workflow(RELEASE_WORKFLOW).jobs
+  const revisions = new Map<string, string>()
+  for (const job of [workflow(CI).jobs.verify, build, publish]) {
+    for (const ref of uses(job)) {
+      assert.match(ref, /^[\w-]+\/[\w-]+@[a-f0-9]{40}$/, 'pin each reviewed action to a full commit SHA')
+      const [action, revision] = ref.split('@')
+      if (revisions.has(action)) assert.equal(revisions.get(action), revision, action)
+      revisions.set(action, revision)
+    }
+  }
 })
 
 test('release.yml: tag-only build verification then minimal-permission staging, no package code in publish', () => {
