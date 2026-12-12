@@ -256,6 +256,9 @@ export function reconcile(manifest, published, staged) {
 }
 
 export function publish({ manifestPath, baseDir = process.cwd(), tag = null, registry = 'https://registry.npmjs.org', dryRun = false, env = process.env } = {}) {
+  // npm treats a bare dir/name.tgz as GitHub shorthand. Use the same absolute
+  // directory for the digest checks and for the npm package spec.
+  baseDir = resolve(baseDir)
   let manifest
   try { manifest = readJson(manifestPath) } catch (error) { return { ok: false, errors: [`cannot read manifest ${manifestPath}: ${error.message}`] } }
   const errors = verifyManifest(manifest, baseDir)
@@ -318,6 +321,9 @@ export function publish({ manifestPath, baseDir = process.cwd(), tag = null, reg
         const stageId = /staged with id ([0-9a-f-]{36})/i.exec(res.out)?.[1] ?? null
         Object.assign(results.find((entry) => entry.name === state.name), { state: 'staged', stageId })
         continue
+      }
+      if (!/\bE409\b|\b409 Conflict\b/i.test(`${res.err}\n${res.out}`)) {
+        return { ok: false, errors: [`staging ${state.name} failed: ${clean(tail(res.err || res.out))}`] }
       }
       // A conflict can mean a concurrent run staged the same bytes: re-check before failing.
       const afterPublished = {}

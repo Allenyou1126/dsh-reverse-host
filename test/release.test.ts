@@ -114,7 +114,7 @@ if (args[0] === 'view') {
 }
 if (args[0] === 'stage' && args[1] === 'list') { if (cfg.stageListFails) { process.stderr.write('npm error code E401\\n'); process.exit(1) } process.stdout.write(JSON.stringify(cfg.stageItems || [])); process.exit(0) }
 if (args[0] === 'stage' && args[1] === 'publish') {
-  if (cfg.publishFails) { process.stderr.write('npm error code E409\\n'); process.exit(1) }
+  if (cfg.publishFails) { process.stderr.write('npm error code ' + (cfg.errorCode || 'E409') + '\\n'); process.exit(1) }
   const id = (cfg.stageIds || []).shift() || '00000000-0000-4000-8000-000000000000'
   fs.writeFileSync(cfgPath, JSON.stringify(cfg))
   process.stdout.write('+ staged (staged with id ' + id + ')\\n'); process.exit(0)
@@ -341,6 +341,25 @@ test('release pack rejects missing runtime files, non-self-contained CLI and ver
 
 // --- publish ----------------------------------------------------------------
 
+test('npm resolves the workflow’s relative manifest to the verified local tarballs, not GitHub shorthand', () => {
+  const repo = fixture()
+  const pack = run(RELEASE, ['pack', '--out', 'release-artifacts'], { cwd: repo })
+  assert.equal(pack.code, 0, pack.err)
+  const preview = run(RELEASE, ['publish', '--dry-run', '--manifest', 'release-artifacts/release-manifest.json'], { cwd: repo })
+  assert.equal(preview.code, 0, preview.err)
+  const { packages } = JSON.parse(preview.out)
+  assert.equal(packages.length, 2)
+  for (const { command, name, tarball } of packages) {
+    // Exercise npm's actual package-spec parser without credentials or network.
+    const result = spawnSync('npm', ['stage', 'publish', command[3], '--dry-run', '--offline', '--ignore-scripts', '--access', 'public', '--allow-git=none'], {
+      cwd: repo, encoding: 'utf8', env: env({ HOME: repo }), timeout: 15_000,
+    })
+    assert.equal(result.status, 0, result.stderr)
+    assert.ok((result.stdout + result.stderr).includes(`${name}@0.1.0`))
+    assert.equal(command[3], join(repo, 'release-artifacts', tarball))
+  }
+})
+
 test('release publish stages both packages through npm stage publish only, with public access and no scripts', () => {
   const { out } = packRepo()
   const fake = fakeNpm()
@@ -355,6 +374,16 @@ test('release publish stages both packages through npm stage publish only, with 
   assert.equal(report.ok, true)
   assert.deepEqual(report.packages.map((pkg: any) => pkg.state), ['staged', 'staged'])
   assert.deepEqual(report.packages.map((pkg: any) => pkg.stageId), ['aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa', 'bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb'])
+})
+
+test('staging does not misdiagnose a package spec failure as a duplicate', () => {
+  const { out } = packRepo()
+  const fake = fakeNpm()
+  fake.config({ publishFails: true, errorCode: 'EALLOWGIT' })
+  const result = publishArgs(join(out, 'release-manifest.json'), fake)
+  assert.notEqual(result.code, 0)
+  assert.match(result.err, /EALLOWGIT/)
+  assert.doesNotMatch(result.err, /duplicate/)
 })
 
 test('release publish skips identical versions and refuses mismatched duplicates or published bytes', () => {
