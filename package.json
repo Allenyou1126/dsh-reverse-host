@@ -1,0 +1,25 @@
+{
+  "name": "dsh-reverse-host-workspace",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@12.22.0",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "check": "tsc --noEmit",
+    "test": "node --test --test-reporter=dot test/*.test.ts",
+    "smoke": "node scripts/smoke.mjs"
+  },
+  "devDependencies": {
+    "@deepseek-ai/cordis": "4.2.0",
+    "@deepseek-ai/dsh-exec-host": "0.3.0-rc.1",
+    "@types/node": "^24",
+    "@types/react": "^19",
+    "@types/ws": "^8",
+    "esbuild": "^0.27.0",
+    "react": "^19",
+    "typescript": "~5.9.3",
+    "ws": "^8.18.3",
+    "yaml": "^2.8.1",
+    "zod": "^4.1.0"
+  }
+}

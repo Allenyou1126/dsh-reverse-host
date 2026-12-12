@@ -1,0 +1,10 @@
+{
+  "name":"@allenyou1126/dsh-reverse-agent", "version":"0.1.0", "type":"module",
+  "description":"Foreground reverse execution host connector for DeepSeek Harness",
+  "license":"MIT", "author":"Allenyou1126",
+  "repository":{"type":"git","url":"git+https://github.com/Allenyou1126/dsh-reverse-host.git","directory":"packages/agent"},
+  "engines":{"node":"^24.22.3 || >=26.13.1"},
+  "publishConfig":{"access":"public"}, "contentPolicy":{"class":"dual-use"},
+  "bin":{"dsh-reverse-agent":"dist/cli.js"},
+  "files":["dist","vendor","DISCLOSURE","LICENSE"]
+}

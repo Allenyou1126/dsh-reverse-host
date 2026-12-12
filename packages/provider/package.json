@@ -1,0 +1,12 @@
+{
+  "name":"@allenyou1126/dsh-reverse-host", "version":"0.1.0", "type":"module",
+  "description":"Authenticated reverse execution hosts for DeepSeek Harness Web",
+  "license":"MIT", "author":"Allenyou1126",
+  "repository":{"type":"git","url":"git+https://github.com/Allenyou1126/dsh-reverse-host.git","directory":"packages/provider"},
+  "engines":{"node":"^24.22.3 || >=26.13.1", "dsh":"0.3.0-rc.1"},
+  "publishConfig":{"access":"public"}, "contentPolicy":{"class":"dual-use"},
+  "main":"./dist/index.js",
+  "exports":{".":"./dist/index.js","./package.json":"./package.json","./client":"./dist/client.js","./icon":"./icon.svg","./locale/*.json":"./locale/*.json","./cordis.patch.yml":"./cordis.patch.yml"},
+  "dsh":{"bundle":{"patch":"./cordis.patch.yml"},"client":{"platform":"web","inject":["@deepseek-ai/dsh-client-runtime","@deepseek-ai/dsh-client-locale","@deepseek-ai/dsh-client-ui-settings"]}},
+  "files":["dist","cordis.patch.yml","icon.svg","locale","DISCLOSURE","LICENSE"]
+}
