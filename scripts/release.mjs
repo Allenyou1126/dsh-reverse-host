@@ -68,7 +68,7 @@ export function manifestErrors(pkg) {
   if (!expected) return [`${m.name}: unexpected package`]
   need(isSemver(m.version), 'version must be semver')
   need(m.type === 'module', 'type must be "module"')
-  need(m.license === 'MIT', 'license must be MIT')
+  need(m.license === 'LicenseRef-MITNC-1.0', 'license must be LicenseRef-MITNC-1.0')
   need(m.repository?.url === REPOSITORY_URL, `repository.url must be ${REPOSITORY_URL}`)
   need(m.repository?.directory === directory, `repository.directory must be ${directory}`)
   need(m.publishConfig?.access === 'public', 'publishConfig.access must be "public"')

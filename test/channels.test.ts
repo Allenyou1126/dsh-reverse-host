@@ -74,14 +74,15 @@ test(
     assert.ok(transport)
     assert.equal((await receive(await dial())).status, 'busy')
     const controller = new AbortController()
-    const open = () => transport!.open({ signal: controller.signal, killGraceMs: 500 })
+    const progress = { stage() {}, log() {} }
+    const open = () => transport!.open({ signal: controller.signal, killGraceMs: 500, progress })
     const cancelled = open()
     const first = await receive(control)
     controller.abort()
     await assert.rejects(cancelled, { name: 'AbortError' })
     assert.equal((await receive(control)).type, 'cancel')
     await refused(await dial(session, first.request))
-    const options = { signal: AbortSignal.timeout(5000), killGraceMs: 500 }
+    const options = { signal: AbortSignal.timeout(5000), killGraceMs: 500, progress }
     const connecting = transport.open(options)
     const { request } = await receive(control)
     await refused(await dial(nonce(), request))

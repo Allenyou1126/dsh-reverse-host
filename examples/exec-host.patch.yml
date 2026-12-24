@@ -1,9 +1,11 @@
 # Only for a DSH Web profile without the official Execution Host bundle.
-# Enable the official registry, tool routing and picker without SSH discovery.
+# Enable the official registry, execution-host policy and workspace UI without SSH discovery.
 - insert:
     - id: exec-host
       name: '@deepseek-ai/dsh-exec-host'
-    - id: tool-exec-host
-      name: '@deepseek-ai/dsh-tool-exec-host'
+    - id: exec-host-policy
+      name: '@deepseek-ai/dsh-exec-host-policy'
     - id: client-ui-exec-host
       name: '@deepseek-ai/dsh-client-ui-exec-host'
+      config:
+        workspaces: !!js dshPath('data', 'client-ui-exec-host', 'workspaces')

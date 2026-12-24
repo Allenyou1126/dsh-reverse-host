@@ -84,4 +84,4 @@ logLevel: info
 - The daemon is the unmodified bundle built from `@deepseek-ai/dsh-exec-host` by the package build; its banner is
   re-checked at startup so an incompatible artifact is refused.
 
-MIT © Allenyou1126
+MIT + NO CLAUDE License (MITNC-1.0) © Allenyou1126

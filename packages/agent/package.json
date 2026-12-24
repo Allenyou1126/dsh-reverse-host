@@ -1,9 +1,9 @@
 {
   "name": "@allenyou/dsh-reverse-agent",
-  "version": "0.1.1",
+  "version": "0.2.0",
   "type": "module",
   "description": "Foreground reverse execution host connector for DeepSeek Harness",
-  "license": "MIT",
+  "license": "LicenseRef-MITNC-1.0",
   "author": "Allenyou1126",
   "repository": {
     "type": "git",

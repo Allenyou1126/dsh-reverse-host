@@ -1,9 +1,9 @@
 {
   "name": "@allenyou/dsh-reverse-host",
-  "version": "0.1.1",
+  "version": "0.2.0",
   "type": "module",
   "description": "Authenticated reverse execution hosts for DeepSeek Harness Web",
-  "license": "MIT",
+  "license": "LicenseRef-MITNC-1.0",
   "author": "Allenyou1126",
   "repository": {
     "type": "git",
@@ -12,7 +12,7 @@
   },
   "engines": {
     "node": "^24.22.3 || >=26.13.1",
-    "dsh": "^0.3.0-rc.1"
+    "dsh": "^0.4.0-alpha.1"
   },
   "publishConfig": {
     "access": "public"
@@ -36,7 +36,7 @@
     "client": {
       "platform": "web",
       "inject": [
-        "@deepseek-ai/dsh-client-runtime",
+        "@deepseek-ai/dsh-client-ui-renderer",
         "@deepseek-ai/dsh-client-locale",
         "@deepseek-ai/dsh-client-ui-settings"
       ]

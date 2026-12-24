@@ -384,7 +384,7 @@ cwd: ${root}
 
 describe('checkRuntime', () => {
   const daemonSource = (nodeRange: string, firstLine?: string): string => `${firstLine ?? `// dsh-exec-host-daemon ${JSON.stringify({
-    version: '0.3.0-rc.1', protocol: { major: 1, minor: 0 }, capabilities: [], node: nodeRange,
+    version: '0.4.0-alpha.1', protocol: { major: 1, minor: 0 }, capabilities: [], node: nodeRange,
   })}`}\nimport 'node:process'\n`
 
   async function fixtures(t: TestContext, engine: string, daemonNode: string): Promise<{ packageJson: string; daemon: string }> {

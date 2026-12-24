@@ -46,17 +46,17 @@ const readJson = (path: string) => JSON.parse(readFileSync(path, 'utf8'))
 function manifest(name: string, directory: string, extra: Record<string, unknown> = {}) {
   const agent = name === AGENT
   return {
-    name, version: '0.1.0', type: 'module', license: 'MIT', author: 'Allenyou1126',
+    name, version: '0.1.0', type: 'module', license: 'LicenseRef-MITNC-1.0', author: 'Allenyou1126',
     repository: { type: 'git', url: REPO_URL, directory },
     engines: { node: '^24.22.3 || >=26.13.1' }, publishConfig: { access: 'public' },
     contentPolicy: { class: 'dual-use' },
     ...(agent
       ? { bin: { 'dsh-reverse-agent': 'dist/cli.js' }, files: ['dist', 'vendor', 'DISCLOSURE', 'LICENSE'] }
       : {
-          engines: { node: '^24.22.3 || >=26.13.1', dsh: '0.3.0-rc.1' },
+          engines: { node: '^24.22.3 || >=26.13.1', dsh: '^0.4.0-alpha.1' },
           main: './dist/index.js',
           exports: { '.': './dist/index.js', './package.json': './package.json', './client': './dist/client.js', './icon': './icon.svg', './locale/*.json': './locale/*.json', './cordis.patch.yml': './cordis.patch.yml' },
-          dsh: { bundle: { patch: './cordis.patch.yml' }, client: { platform: 'web', inject: ['@deepseek-ai/dsh-client-runtime'] } },
+          dsh: { bundle: { patch: './cordis.patch.yml' }, client: { platform: 'web', inject: ['@deepseek-ai/dsh-client-ui-renderer'] } },
           files: ['dist', 'cordis.patch.yml', 'icon.svg', 'locale', 'DISCLOSURE', 'LICENSE'],
         }),
     ...extra,
@@ -70,7 +70,7 @@ function fixture(options: { omit?: string[], extra?: Record<string, string>, age
     'packages/agent/dist/cli.js': options.cli ?? "#!/usr/bin/env node\nconsole.log('0.1.0')\n",
     'packages/agent/vendor/daemon.js': 'export const daemon = true\n',
     'packages/agent/DISCLOSURE': 'Dual-use software. Use only on systems you own or are authorized to test.\n',
-    'packages/agent/LICENSE': 'MIT License\n\nCopyright (c) 2026 Allenyou1126\n',
+    'packages/agent/LICENSE': 'MIT + NO CLAUDE License (MITNC-1.0)\n\nCopyright (c) 2026 Allenyou1126\n',
     'packages/provider/package.json': `${JSON.stringify(manifest(PROVIDER, 'packages/provider', options.provider), null, 2)}\n`,
     'packages/provider/dist/index.js': options.index ?? "export const name = '@allenyou/dsh-reverse-host'\nexport default { name }\n",
     'packages/provider/dist/client.js': options.client ?? "export const platform = 'web'\n",
@@ -78,7 +78,7 @@ function fixture(options: { omit?: string[], extra?: Record<string, string>, age
     'packages/provider/icon.svg': '<svg xmlns="http://www.w3.org/2000/svg"></svg>\n',
     'packages/provider/locale/en.json': '{"title":"Reverse Host"}\n',
     'packages/provider/DISCLOSURE': 'Dual-use software. Use only on systems you own or are authorized to test.\n',
-    'packages/provider/LICENSE': 'MIT License\n\nCopyright (c) 2026 Allenyou1126\n',
+    'packages/provider/LICENSE': 'MIT + NO CLAUDE License (MITNC-1.0)\n\nCopyright (c) 2026 Allenyou1126\n',
     'packages/protocol/package.json': `${JSON.stringify({ name: '@allenyou/dsh-reverse-protocol', version: '0.1.0', private: true }, null, 2)}\n`,
     ...options.extra,
   }
@@ -337,6 +337,9 @@ test('release pack rejects missing runtime files, non-self-contained CLI and ver
   assert.match(`${tagged.err}${tagged.out}`, /tag|version/i)
   const hostProvided = run(RELEASE, ['pack', '--repo', fixture({ client: "import react from 'react'\nimport { jsx } from 'react/jsx-runtime'\nexport { react, jsx }\n" }), '--out', tmp('release-out-')])
   assert.equal(hostProvided.code, 0, `provider client modules come from the DSH client module table: ${hostProvided.err}${hostProvided.out}`)
+  const oldLicense = run(RELEASE, ['pack', '--repo', fixture({ provider: { license: 'MIT' } }), '--out', tmp('release-out-')])
+  assert.notEqual(oldLicense.code, 0)
+  assert.match(`${oldLicense.err}${oldLicense.out}`, /LicenseRef-MITNC-1\.0/)
 })
 
 // --- publish ----------------------------------------------------------------
