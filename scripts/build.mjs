@@ -17,10 +17,12 @@ const banner = JSON.parse(
 )
 assert.equal(
   createHash('sha256').update(artifact).digest('hex'),
-  '9bde92a62d040f1da6385744a2eafb0b8ee06770274cbe4f11f2133d057e7795',
+  '711124cb9fbf2303f0887250426bea5c5f36f1284214f672d6797e2229920654',
   'Review the daemon before changing the pinned digest',
 )
-assert.equal(banner.version, '0.4.0-alpha.1')
+assert.equal(banner.version, '0.4.1-alpha.1')
+assert.equal(banner.protocol?.major, 2)
+assert.equal(banner.protocol?.minor, 0)
 assert.equal(agent.engines.node, banner.node)
 await mkdir('packages/agent/vendor', { recursive: true })
 await writeFile('packages/agent/vendor/daemon.js', artifact)

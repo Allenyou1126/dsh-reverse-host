@@ -53,7 +53,7 @@ function manifest(name: string, directory: string, extra: Record<string, unknown
     ...(agent
       ? { bin: { 'dsh-reverse-agent': 'dist/cli.js' }, files: ['dist', 'vendor', 'DISCLOSURE', 'LICENSE'] }
       : {
-          engines: { node: '^24.22.3 || >=26.13.1', dsh: '^0.4.0-alpha.1' },
+          engines: { node: '^24.22.3 || >=26.13.1', dsh: '^0.4.1-alpha.1' },
           main: './dist/index.js',
           exports: { '.': './dist/index.js', './package.json': './package.json', './client': './dist/client.js', './icon': './icon.svg', './locale/*.json': './locale/*.json', './cordis.patch.yml': './cordis.patch.yml' },
           dsh: { bundle: { patch: './cordis.patch.yml' }, client: { platform: 'web', inject: ['@deepseek-ai/dsh-client-ui-renderer'] } },

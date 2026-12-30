@@ -2,6 +2,7 @@
 // The built CLI lives in packages/agent/dist; these tests import the sources directly through Node's type stripping.
 import { strict as assert } from 'node:assert'
 import { createHash } from 'node:crypto'
+import { readFileSync } from 'node:fs'
 import { mkdir, mkdtemp, rm, symlink, writeFile } from 'node:fs/promises'
 import { hostname, tmpdir } from 'node:os'
 import path from 'node:path'
@@ -384,7 +385,7 @@ cwd: ${root}
 
 describe('checkRuntime', () => {
   const daemonSource = (nodeRange: string, firstLine?: string): string => `${firstLine ?? `// dsh-exec-host-daemon ${JSON.stringify({
-    version: '0.4.0-alpha.1', protocol: { major: 1, minor: 0 }, capabilities: [], node: nodeRange,
+    version: '0.4.1-alpha.1', protocol: { major: 2, minor: 0 }, capabilities: [], node: nodeRange,
   })}`}\nimport 'node:process'\n`
 
   async function fixtures(t: TestContext, engine: string, daemonNode: string): Promise<{ packageJson: string; daemon: string }> {
@@ -434,6 +435,17 @@ describe('checkRuntime', () => {
 
   it('locates the daemon next to src/ and dist/', () => {
     assert.equal(daemonArtifactPath(), path.resolve(import.meta.dirname, '../packages/agent/vendor/daemon.js'))
+  })
+
+  it('bundles the official 0.4.1-alpha.1 daemon speaking execution-host protocol 2.0', () => {
+    const firstLine = readFileSync(daemonArtifactPath(), 'utf8').split('\n', 1)[0] ?? ''
+    const banner = JSON.parse(firstLine.replace(/^\/\/ dsh-exec-host-daemon /, '')) as {
+      version: string
+      protocol: { major: number; minor: number }
+    }
+    assert.equal(banner.version, '0.4.1-alpha.1')
+    assert.deepEqual(banner.protocol, { major: 2, minor: 0 })
+    checkRuntime({ daemonPath: daemonArtifactPath() })
   })
 })
 

@@ -81,7 +81,7 @@ logLevel: info
 - Configuration loading is read-only and never writes the config file. With no `identityFile`, the CLI generates the
   agent identity under `stateDir`.
 - No update channel, no remote restart, no shell execution outside the official execution daemon's own sandbox policy.
-- The daemon is the unmodified bundle built from `@deepseek-ai/dsh-exec-host` by the package build; its banner is
-  re-checked at startup so an incompatible artifact is refused.
+- The daemon is the unmodified bundle built from `@deepseek-ai/dsh-exec-host` 0.4.1-alpha.1 (execution-host
+  protocol 2.0) by the package build; its banner is re-checked at startup so an incompatible artifact is refused.
 
 MIT + NO CLAUDE License (MITNC-1.0) © Allenyou1126

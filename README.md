@@ -11,7 +11,7 @@
 
 ## 1. 准备 DSH Web
 
-面向 DSH `0.4.0-alpha.1`。先确认 profile 已启用官方执行主机功能：在 profile 的 `dsh.profile.bundles` 中启用 `@deepseek-ai/dsh-client-ui-exec-host`，或在缺少这些组件时使用[启动补丁](examples/exec-host.patch.yml)。安装并连接下方 Agent 后，在侧边栏**工作区**头部选择**添加其他机器上的文件夹**，再选择反向执行主机上的目录并启动会话。服务端插件通过 **插件 → 添加插件** 安装 `@allenyou/dsh-reverse-host`。也可以用命令行，以下 `web` 换成实际 profile：
+面向 DSH `0.4.1-alpha.1`。先确认 profile 已启用官方执行主机功能：在 profile 的 `dsh.profile.bundles` 中启用 `@deepseek-ai/dsh-client-ui-exec-host`，或在缺少这些组件时使用[启动补丁](examples/exec-host.patch.yml)。安装并连接下方 Agent 后，在侧边栏**工作区**头部选择**添加其他机器上的文件夹**，再选择反向执行主机上的目录并启动会话。服务端插件通过 **插件 → 添加插件** 安装 `@allenyou/dsh-reverse-host`。也可以用命令行，以下 `web` 换成实际 profile：
 
 ```sh
 dsh plugin --profile web add @allenyou/dsh-reverse-host
@@ -59,7 +59,7 @@ dsh-reverse-agent -c /etc/dsh-agent.yaml --cwd "$PWD"
 
 ## 协议与限制
 
-WSS 提供加密与传输完整性；双方使用随机挑战和 Ed25519 签名证明身份，控制通道和数据通道独立认证。WSS 终止点可读取并修改数据，签名不防恶意代理实时中继。Agent 不监听端口，不下载可执行组件。独立数据连接使用一次性请求和会话绑定，每条连接启动一个随包提供的官方 `0.4.0-alpha.1` Daemon。文件复制和执行可同时运行；具体沙箱、平台和工具支持由官方执行层决定。协议主版本或能力不兼容时手动升级，不自动替换执行组件。
+WSS 提供加密与传输完整性；双方使用随机挑战和 Ed25519 签名证明身份，控制通道和数据通道独立认证。WSS 终止点可读取并修改数据，签名不防恶意代理实时中继。Agent 不监听端口，不下载可执行组件。独立数据连接使用一次性请求和会话绑定，每条连接启动一个随包提供的官方 `0.4.1-alpha.1` Daemon（执行主机协议 2.0）。文件复制和执行可同时运行；具体沙箱、平台和工具支持由官方执行层决定。协议主版本或能力不兼容时手动升级，不自动替换执行组件。
 
 ## 本地开发
 
